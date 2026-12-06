@@ -1135,13 +1135,18 @@ def s17():
     notes(s, 16)
 
 
-for fn in (s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17):
-    fn()
+def main():
+    for fn in (s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17):
+        fn()
 
-# 문서 속성
-cp = prs.core_properties
-cp.title = "동네문화 UP — 노후 동주민센터 수직 증축과 생활권 복합문화센터 확충"
-cp.author = SPEAKER
-cp.subject = EVENT
-prs.save(OUT)
-print("saved", OUT)
+    # 문서 속성
+    cp = prs.core_properties
+    cp.title = "동네문화 UP — 노후 동주민센터 수직 증축과 생활권 복합문화센터 확충"
+    cp.author = SPEAKER
+    cp.subject = EVENT
+    prs.save(OUT)
+    print("saved", OUT)
+
+
+if __name__ == "__main__":
+    main()

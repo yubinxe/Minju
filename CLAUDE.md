@@ -8,4 +8,8 @@
 
 기본 원칙: 가치는 민주당 그대로, 방법은 청년의 것으로. 정책 산출물에는 별도 지시가 없어도 대본, 쉬운 말 사전, 예상 질의응답, 보좌진 사실 확인 메모, 현장 체크리스트를 함께 만든다.
 
-발표 자료 생성 코드는 `presentation/src/`에 있다. 새 덱은 `build_deck.py`의 팔레트와 공통 요소를 재사용한다.
+발표 자료 생성 코드는 `presentation/src/`에 있다.
+
+- 새 덱은 v2 민주 스카이로 만든다. `build_style_frames.py`의 팔레트 K와 요소 함수(스티커, 말풍선, 픽토그램, 노드)를 쓴다.
+- `build_deck.py`는 공통 헬퍼(모션, 전환, 텍스트)용으로만 import 한다. 기준 시안은 `presentation/style-frames/`에 있다.
+- 표시 폰트는 Paperlogy를 권장한다. 없으면 Pretendard Black/ExtraBold로 대체하고 그 사실을 밝힌다.
