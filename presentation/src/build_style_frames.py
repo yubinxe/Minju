@@ -21,7 +21,7 @@ from build_deck import Anim, P, R, apply_anim, rect, t1, text, transition  # noq
 from content import DATE, SPEAKER  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "style-frames")
-OUT = os.path.join(OUT_DIR, "민주스카이_스타일시안.pptx")
+OUT = os.environ.get("OUT") or os.path.join(OUT_DIR, "민주스카이_스타일시안.pptx")
 
 # ── 민주 스카이 팔레트 ────────────────────────────────────────────────
 K = dict(
@@ -40,8 +40,17 @@ K = dict(
     green="18B26B",    # PI 삼색 깃발(근사값)
     gray="F2F4F7",
 )
-FX, FE, FB, FS, FM, FR = ("Pretendard Black", "Pretendard ExtraBold", "Pretendard", "Pretendard SemiBold",
-                          "Pretendard Medium", "Pretendard")
+# 서체 — 나눔스퀘어 네오(네이버, OFL). Pretendard 사용 금지
+# 비교용 대안: FONTSET=mix|line (LINE Seed Sans KR)
+FONTSETS = {
+    "neo": ("NanumSquare Neo Heavy", "NanumSquare Neo ExtraBold", "NanumSquare Neo Bold",
+            "NanumSquare Neo Bold", "NanumSquare Neo Regular", "NanumSquare Neo Regular"),
+    "mix": ("LINE Seed Sans KR Bold", "LINE Seed Sans KR Bold", "NanumSquare Neo Bold",
+            "NanumSquare Neo Bold", "NanumSquare Neo Regular", "NanumSquare Neo Regular"),
+    "line": ("LINE Seed Sans KR Bold", "LINE Seed Sans KR Bold", "LINE Seed Sans KR Bold",
+             "LINE Seed Sans KR Bold", "LINE Seed Sans KR Regular", "LINE Seed Sans KR Regular"),
+}
+FX, FE, FB, FS, FM, FR = FONTSETS[os.environ.get("FONTSET", "neo")]
 W, H, ML, MR = 13.333, 7.5, 0.65, 12.68
 EVENT_SHORT = "2026 민주청년지도자 양성과정"
 
@@ -75,20 +84,29 @@ def flag(s, x, y, seg=0.16, h=0.05, prefix="!!flag"):
             for i, c in enumerate(("cobalt", "purple", "green"))]
 
 
+FONT_FILES = {
+    "NanumSquare Neo Light": "NanumSquareNeo-aLt.ttf",
+    "NanumSquare Neo Regular": "NanumSquareNeo-bRg.ttf",
+    "NanumSquare Neo Bold": "NanumSquareNeo-cBd.ttf",
+    "NanumSquare Neo ExtraBold": "NanumSquareNeo-dEb.ttf",
+    "NanumSquare Neo Heavy": "NanumSquareNeo-eHv.ttf",
+}
+
+
+def text_width(txt, size, face, spc=0):
+    """실제 서체 파일로 글자 폭(인치)을 잰다. spc는 1/100pt 단위 자간."""
+    from PIL import ImageFont
+    path = os.path.join(ROOT, "fonts", FONT_FILES.get(face, "NanumSquareNeo-dEb.ttf"))
+    f = ImageFont.truetype(path, 1000)
+    return (f.getlength(txt) / 1000 * size + spc / 100 * len(txt)) / 72
+
+
 def sticker(s, x, y, txt, size=14, fill="yellow", color="ink", face=FE, padx=0.16, pady=0.07, w=None, name=None):
     """형광펜 스티커 — 글자 폭에 맞춘 단색 띠 위에 굵은 글자."""
-    def em(ch):
-        if ord(ch) > 0x3000:
-            return 0.9
-        if ch == " ":
-            return 0.26
-        if ch in ",.·:'\"":
-            return 0.3
-        return 0.6
-    est = w or (sum(em(ch) for ch in txt) * size / 72 + padx * 2)
+    est = w or (text_width(txt, size, face, -20) + padx * 2 + 0.06)
     hh = size / 72 * 1.45 + pady * 2
     r = rect(s, x, y, est, hh, fill=K[fill], name=name)
-    t = t1(s, x + padx, y, est - padx * 2, hh, txt, size, K[color], face, bold=face in (FB,), anchor="m", spc=-20)
+    t = t1(s, x + padx, y, est - padx * 2, hh, txt, size, K[color], face, bold=False, anchor="m", spc=-20)
     return [r, t]
 
 

@@ -12,4 +12,4 @@
 
 - 새 덱은 v2 민주 스카이로 만든다. `build_style_frames.py`의 팔레트 K와 요소 함수(스티커, 말풍선, 픽토그램, 노드)를 쓴다.
 - `build_deck.py`는 공통 헬퍼(모션, 전환, 텍스트)용으로만 import 한다. 기준 시안은 `presentation/style-frames/`에 있다.
-- 표시 폰트는 Paperlogy를 권장한다. 없으면 Pretendard Black/ExtraBold로 대체하고 그 사실을 밝힌다.
+- 서체는 나눔스퀘어 네오(네이버, OFL) 한 가족. **Pretendard 사용 금지.** 대안은 LINE Seed Sans KR.

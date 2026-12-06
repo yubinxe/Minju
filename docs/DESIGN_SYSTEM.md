@@ -111,15 +111,20 @@
 
 ### 4-2. 타이포그래피
 
-- 제목·디스플레이:
-  - Paperlogy를 권장한다(눈누, 상업 무료). 설치되지 않은 환경에서는 Pretendard Black과 ExtraBold로 대체한다.
-  - 대체할 때는 PDF를 함께 넘겨 렌더링을 고정한다.
-- 본문: Pretendard Regular·Medium. 라벨은 SemiBold.
+- **Pretendard는 쓰지 않는다.** 흔해서 인상이 남지 않는다.
+- 기본 서체는 **나눔스퀘어 네오**(네이버, SIL OFL) 한 가족이다.
+  - 국내 대기업이 직접 만들어 배포한 기업 서체다. 사각형 골격이라 굵은 굵기에서 캠페인 포스터 같은 힘이 난다. 진병우 장표의 Paperlogy와 결이 가장 가깝다.
+  - Heavy: 표지 제목, 큰 숫자, 이름
+  - ExtraBold: 장 제목, 스티커, 라벨
+  - Bold: 본문 강조
+  - Regular: 본문, 출처, 메타
+- 대안은 LINE Seed Sans KR(라인, SIL OFL)이다. 최대 굵기가 Bold라 표지 힘이 약하다. 카드뉴스·웹처럼 덜 무거워야 할 때만 쓴다. `FONTSET=line`으로 비교할 수 있다.
+- 서체 파일은 `presentation/fonts/`에 있다. 발표 PC에 설치하고, PDF를 함께 넘겨 렌더링을 고정한다.
 - 크기:
-  - 표지 제목 80~90pt(Black)
+  - 표지 제목 80~90pt(Heavy)
   - 장 제목 26~28pt(ExtraBold)
   - 본문 12pt 이상
-  - 큰 숫자 40pt 이상(Black)
+  - 큰 숫자 34pt 이상(Heavy)
 - 제목은 결론형 문장 한 줄로 쓰고, 자간을 살짝 좁힌다.
 
 ### 4-3. 요소 목록
