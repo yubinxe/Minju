@@ -5,7 +5,7 @@
 | 파일 | 용도 |
 | --- | --- |
 | `8대1_AI거버넌스_발제_당행사.pptx` · `_중립.pptx` | AI 거버넌스 발제 13장. 당 행사용 / 학회·포럼용(당 표기 없음). 백업 PDF 각 1부 |
-| `8대1_AI거버넌스_발제대본_보좌진브리핑.docx` | 발제 대본·쉬운 말 사전·질의응답·사실 확인·현장 체크리스트 |
+| `8대1_AI거버넌스_발제_보좌진브리핑.docx` | 발제 대본·쉬운 말 사전·질의응답·사실 확인·현장 체크리스트 |
 | `동네문화UP_2.0_정책발표.pptx` | **2.0 발표 원본.** 16:9, 15장. 민주 스카이 · 나눔스퀘어 네오. 특별법 시행령 '문화 한 층' 제안 |
 | `동네문화UP_2.0_정책발표_백업.pdf` | 2.0 백업(서체 내장) |
 | `동네문화UP_2.0_발표시나리오_보좌진브리핑.docx` | 2.0 대본·1.0 진단·쉬운 말 사전·질의응답·사실 확인·현장 체크리스트 |
@@ -41,12 +41,11 @@ python3 src/export_pdf.py 동네문화UP_2.0_정책발표.pptx 동네문화UP_2.
 
 내용 원본은 `src/content_v2.py` 하나다. 수치를 고치면 덱 노트와 브리핑이 함께 바뀐다.
 
-## AI 거버넌스 발제 다시 만들기
+## 새 덱 만들기 (권장 경로)
 
 ```bash
-PARTY=1 python3 src/build_ai_deck.py   # 당 행사용
-PARTY=0 python3 src/build_ai_deck.py   # 중립
-python3 src/build_brief_ai.py
+python3 src/make.py specs/ai_governance.py            # 덱 당·중립 + 브리핑 + 백업 PDF
+python3 src/make.py specs/ai_governance.py --no-pdf   # 빠르게
 ```
 
-내용 원본은 `src/content_ai.py`.
+새 의제는 `specs/` 아래 파일 하나만 쓴다. 레이아웃은 `src/kit.py`(cover · summary · timeline · people · stat3 · split · branch · process · panel · roadmap · columns · table · divider · closing · sources), 브리핑은 `src/brief.py`가 만든다.
