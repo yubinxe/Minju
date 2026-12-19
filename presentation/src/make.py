@@ -54,12 +54,14 @@ def main():
         for d in S.SLIDES:
             dk.add(dict(d))
         tag = "당행사" if v == "party" else "중립"
-        out = os.path.join(ROOT, f"{stem}_{tag}.pptx" if len(variants) > 1 or v == "neutral" else f"{stem}.pptx")
+        out = os.path.join(ROOT, f"{stem}_{tag}.pptx")
         dk.save(out, f"{m['title']} — {m['subtitle']}")
         outs.append(out)
         print("deck ", out, f"({len(S.SLIDES)}장)", *check(out))
     b = brief.build(S, os.path.join(ROOT, f"{stem}_보좌진브리핑.docx"), m.get("brief_label", "발표 대본 · 보좌진 브리핑"))
     print("brief", b, *check(b))
+    lint = os.path.join(os.path.dirname(ROOT), "tools", "humanlint.py")  # AI 티 점검(docs/HUMAN_TOUCH.md 3장)
+    subprocess.run([sys.executable, lint, outs[0], b], check=False)
     if not args.no_pdf:
         for o in outs:
             pdf = o[:-5] + "_백업.pdf"

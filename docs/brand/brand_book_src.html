@@ -285,14 +285,14 @@ const devs=[
  [`<span style="color:var(--cobalt);font-weight:800;font-size:13px;letter-spacing:.02em">AI · 부동산 · 정책 · 정치 · 법 · 재무</span>`,"여섯 낱말 줄","로고 대신 여섯 축을 한 줄로. 육각형 도형은 쓰지 않는다. 말로 충분하다."]];
 $("devs").innerHTML=devs.map(([d,h,p])=>`<div class="dev"><div class="demo">${d}</div><h3>${h}</h3><p>${p}</p></div>`).join("");
 
-const voice=[
+/* humanlint:off */const voice=[
  ["성과 발표","혁신적인 성과를 거두었습니다","42곳 중 3곳에서 출발했고, 이번엔 24곳을 엽니다"],
  ["상대 비판","무능한 정부의 실정","기준을 세워 두면, 누가 해도 같은 숫자가 나옵니다"],
  ["자기소개","청년의 목소리를 대변하겠습니다","공약을 평가해 본 사람으로서, 설계하러 왔습니다"],
  ["어려운 말","용적률 인센티브를 부여","한 층을 더 지을 수 있게 해 드리는 대신, 그 층을 문화로"],
  ["모를 때","그 부분도 충분히 검토하겠습니다","지금 확인한 숫자는 없습니다. 내일 오전까지 드리겠습니다"],
  ["감사 인사","항상 감사드립니다 ^^","오늘 짚어 주신 일몰 기준, 브리프 2호에 반영했습니다"]];
-document.querySelector("#vt tbody").innerHTML=voice.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+/* humanlint:on */document.querySelector("#vt tbody").innerHTML=voice.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
 
 const det=[
  ["종이",["명함은 비코팅 아이보리 고평량지, 앞면 이름과 약속만","뒷면에 직함은 확정된 것만, 가장 최근 것부터","봉투·노트 같은 문구도 아이보리 한 가지","인쇄물 출처 줄은 모든 페이지 같은 자리","프로필 사진은 자연광 다큐멘터리, 연출 포즈 없이","PDF 파일명: 날짜_제목_김유빈 — 버전 숫자는 끝에"]],
