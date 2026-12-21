@@ -14,22 +14,37 @@ export function PanoramaShell({ eras, children }: { eras: MiniEra[]; children: R
   const columns = () => Array.from(trackRef.current?.querySelectorAll<HTMLElement>('.era') ?? [])
   const labelWidth = () => trackRef.current?.querySelector<HTMLElement>('.pano-labels')?.offsetWidth ?? 0
 
+  // 미니맵·방향키로 고른 시대. 끝까지 스크롤해도 왼쪽에 올 수 없는 마지막 시대들을 위해 기억한다.
+  const pendingRef = useRef<number | null>(null)
+
   const sync = useCallback(() => {
     const track = trackRef.current
     if (!track) return
+    const cols = columns()
     const x = track.scrollLeft + labelWidth() + 48
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4
     let idx = 0
-    columns().forEach((c, i) => { if (c.offsetLeft <= x) idx = i })
+    cols.forEach((c, i) => { if (c.offsetLeft <= x) idx = i })
+    const pending = pendingRef.current
+    if (pending !== null) {
+      const target = cols[pending]
+      if (end || (target && Math.abs(track.scrollLeft - (target.offsetLeft - labelWidth())) < 4)) idx = pending
+    } else if (end) {
+      idx = cols.length - 1
+    }
     setActive(idx)
     setAtStart(track.scrollLeft < 4)
-    setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4)
+    setAtEnd(end)
   }, [])
 
   const goTo = useCallback((i: number) => {
     const track = trackRef.current
     const cols = columns()
-    const target = cols[Math.max(0, Math.min(cols.length - 1, i))]
+    const next = Math.max(0, Math.min(cols.length - 1, i))
+    const target = cols[next]
     if (!track || !target) return
+    pendingRef.current = next
+    setActive(next)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     track.scrollTo({ left: target.offsetLeft - labelWidth(), behavior: reduce ? 'auto' : 'smooth' })
   }, [])
@@ -45,7 +60,13 @@ export function PanoramaShell({ eras, children }: { eras: MiniEra[]; children: R
 
     // 마우스 끌기로 가로 이동 (터치·펜은 기본 스크롤 유지)
     let dragging = false, startX = 0, startLeft = 0, moved = 0
+    // 사용자가 직접 스크롤하기 시작하면 미니맵 선택을 잊는다
+    const manual = () => { pendingRef.current = null }
+    track.addEventListener('wheel', manual, { passive: true })
+    track.addEventListener('touchstart', manual, { passive: true })
+
     const down = (e: PointerEvent) => {
+      manual()
       if (e.pointerType !== 'mouse' || e.button !== 0) return
       if ((e.target as HTMLElement).closest('a, button')) return
       dragging = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft
@@ -72,6 +93,8 @@ export function PanoramaShell({ eras, children }: { eras: MiniEra[]; children: R
       cancelAnimationFrame(frame)
       track.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      track.removeEventListener('wheel', manual)
+      track.removeEventListener('touchstart', manual)
       track.removeEventListener('pointerdown', down)
       track.removeEventListener('pointermove', move)
       track.removeEventListener('pointerup', up)
