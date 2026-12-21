@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<div id="v" style="display:flex;flex-wrap:wrap;gap:12px;padding:12px"></div>
+<script type="module">
+import init, { HwpDocument } from './rhwp.js';
+let ctx=null,last='';
+globalThis.measureTextWidth=(font,text)=>{if(!ctx)ctx=document.createElement('canvas').getContext('2d');if(font!==last){ctx.font=font;last=font;}return ctx.measureText(text).width;};
+await init({module_or_path:'./rhwp_bg.wasm'});
+const name=new URLSearchParams(location.search).get('f');
+const buf=new Uint8Array(await (await fetch(name)).arrayBuffer());
+const doc=new HwpDocument(buf); const n=doc.pageCount(); const v=document.getElementById('v');
+for(let i=0;i<n;i++){const d=document.createElement('div');d.style.background='#fff';d.innerHTML=doc.renderPageSvg(i);v.appendChild(d);}
+document.title='pages:'+n; window.done=true;
+</script>
